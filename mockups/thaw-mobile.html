@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THAW · Mobile app mockups</title>
+<meta name="claude:search" content="Six phone-screen mockups of the THAW app for remaking winter clothes: home, snapping a jacket, choosing what it becomes, picking an artisan, tracking the remake, and the artisan's request inbox. Bright sticker-collage style in phone frames, like an app store screenshot set.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body{background:var(--c1)}
+  .mhead{color:#fff;padding:clamp(36px,6vw,64px) 0 10px}
+  .mhead h1{font-size:clamp(40px,7vw,80px)}
+  .mhead p{font-size:19px;max-width:58ch}
+  .rack{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px clamp(16px,4vw,32px) 50px}
+  .rack>figure{flex:0 0 auto;scroll-snap-align:center;margin:0;display:grid;gap:14px;justify-items:center}
+  .rack figcaption{color:#fff;font-weight:800;text-align:center;max-width:290px}
+  .rack figcaption span{display:block;font-weight:500;opacity:.85;font-size:14px}
+  .ph{width:290px;height:600px;border:6px solid #111326;border-radius:44px;background:var(--paper);color:var(--ink);overflow:hidden;position:relative;box-shadow:10px 10px 0 var(--c3);display:flex;flex-direction:column;font-size:14px}
+  .ph .sb{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-weight:800;font-size:12px;flex:none}
+  .ph .nt{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#111326;border-radius:12px}
+  .ph .scr{flex:1;overflow:hidden;padding:6px 16px 0;display:flex;flex-direction:column;gap:10px}
+  .ph .tab{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);padding:8px 4px 14px;font-size:11px;font-weight:800;text-align:center}
+  .ph .tab span.on{color:var(--c1)}
+  .ph h2{font-size:26px;margin:0}
+  .ph h3{font-size:16px;margin:0}
+  .ph .btn{min-height:42px;padding:6px 14px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+  .ph .tile{border-width:2px;border-radius:16px}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mini .t{border:2px solid var(--ink);border-radius:14px;padding:6px;display:grid;gap:4px;font-weight:800;font-size:12px;background:var(--paper)}
+  .mini .t .tile{aspect-ratio:1;padding:8px}
+  .mini .t.on{box-shadow:0 0 0 3px var(--c3)}
+  .lst{display:grid;gap:8px}
+  .lst .r{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:8px;background:var(--paper)}
+  .lst .r.on{box-shadow:0 0 0 3px var(--c3)}
+  .av{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink)}
+  .cam{flex:1;border-radius:22px;background:#111326;position:relative;display:grid;place-items:center;overflow:hidden;min-height:220px}
+  .cam img{width:78%;filter:drop-shadow(0 0 0 #fff)}
+  .cam .fr{position:absolute;inset:18px;border:3px dashed rgba(255,255,255,.6);border-radius:16px}
+  .cam .chip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--c3);color:#111326;border-color:#111326;white-space:nowrap}
+  .shutter{width:62px;height:62px;border-radius:50%;border:5px solid var(--ink);background:var(--c3);margin:0 auto}
+  .tl{display:grid;gap:10px;margin-top:4px}
+  .tl div{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-weight:700}
+  .tl i{width:26px;height:26px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:12px}
+  .tl .d i{background:var(--c3)}.tl .n i{background:var(--ink);color:var(--paper)}
+  .tl small{display:block;font-weight:500;color:var(--mute)}
+  .hero2{background:var(--c1);color:#fff;border-radius:20px;padding:14px;position:relative;overflow:hidden;min-height:250px}
+  .hero2 h2{font-size:30px;line-height:.95;color:#fff}
+  .hero2 img{position:absolute}
+  .note{font-family:var(--hand);font-size:13px;background:#fff;color:#111326;border:2px solid #111326;border-radius:8px;padding:1px 8px;position:absolute;white-space:nowrap}
+  .sbtn{display:flex;gap:6px}
+  .sbtn span{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:900}
+  .sbtn span.on{background:var(--c1);color:#fff}
+  .navr{display:flex;gap:10px;justify-content:center;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header class="mhead"><div class="wrap">
+  <p class="label" style="margin:0 0 10px"><a href="../index.html" style="color:#fff">← Back to THAW</a> · <a href="landscape.html" style="color:#fff">Research & mockups</a></p>
+  <h1>THAW, in your pocket</h1>
+  <p>Six screens for a native app version: snap your coat, pick what it becomes, choose an artisan, track it home — and the artisan's side. Built from the same photos and design system as the website.</p>
+</div></header>
+
+<div class="rack" id="rack" tabindex="0" aria-label="Phone mockups">
+  <!-- 1 home -->
+  <figure><div class="ph"><span class="nt"></span><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="scr">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--display);font-size:24px">THAW</b><div class="sbtn"><span class="on">❄</span><span>✿</span><span>☀</span><span>❦</span></div></div>
+    <div class="hero2"><h2>Winter is<br>melting.</h2><p style="margin:6px 0 0;max-width:15ch;font-size:13px">Your jacket doesn't have to retire.</p>
+      <img src="../assets/img/puffer-blue.webp" alt="" style="width:46%;left:4%;bottom:-6px;transform:rotate(-8deg)"><img src="../assets/img/vest-red.webp" alt="" style="width:40%;right:4%;bottom:6px;transform:rotate(8deg)"><span class="note" style="left:34%;bottom:66px;transform:rotate(-4deg)">sleeves? gone.</span></div>
+    <a class="btn pop" href="../remake.html">Remake my piece</a>
+    <h3>Spring drop</h3><div class="mini"><div class="t"><div class="tile t2"><img src="../assets/img/remade-pink-tote.webp" alt=""></div>Gilet tote · $48</div><div class="t"><div class="tile t3"><img src="../assets/img/remade-duvet-coat.webp" alt=""></div>Chore coat · $238</div></div>
+  </div><div class="tab"><span class="on">Home</span><span>Explore</span><span>Remakes</span><span>Inbox</span></div></div>
+  <figcaption>1 · Home<span>Season switcher up top; the whole app re-themes.</span></figcaption></figure>
+
+  <!-- 2 snap -->
+  <figure><div class="ph"><span class="nt"></span><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="scr">
+    <h2>Snap your piece</h2><p class="muted" style="margin:0">Lay it flat, good light.</p>
+    <div class="cam"><span class="fr"></span><img src="../assets/img/puffer-long-black.webp" alt="Long black puffer in the camera frame"><span class="chip">Looks like: long puffer</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip on">Size M</span><span class="chip">Down fill</span><span class="chip">+ story</span></div>
+    <div class="shutter" aria-hidden="true"></div>
+  </div><div class="tab"><span>Home</span><span>Explore</span><span class="on">Remakes</span><span>Inbox</span></div></div>
+  <figcaption>2 · Snap it<span>Camera identifies the garment type to skip a step.</span></figcaption></figure>
+
+  <!-- 3 becomes -->
+  <figure><div class="ph"><span class="nt"></span><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="scr">
+    <h2>Make it into…</h2><p class="muted" style="margin:0">Ideas for a long puffer</p>
+    <div class="mini">
+      <div class="t on"><div class="tile t1"><img src="../assets/img/remade-crop-puffer.webp" alt=""></div>Crop jacket<small class="muted">$80–95</small></div>
+      <div class="t"><div class="tile t2"><img src="../assets/img/vest-purple.webp" alt=""></div>Vest<small class="muted">$55–75</small></div>
+      <div class="t"><div class="tile t3"><img src="../assets/img/remade-puffer-tote.webp" alt=""></div>Tote<small class="muted">$40–50</small></div>
+      <div class="t"><div class="tile t4"><img src="../assets/img/art-melt-rings.webp" alt=""></div>Artist's choice<small class="muted">$138–145</small></div>
+    </div>
+    <a class="btn pop" href="../remake.html">Next: pick artisan</a>
+  </div><div class="tab"><span>Home</span><span>Explore</span><span class="on">Remakes</span><span>Inbox</span></div></div>
+  <figcaption>3 · Make it into<span>Only options that work for that material.</span></figcaption></figure>
+
+  <!-- 4 artisan -->
+  <figure><div class="ph"><span class="nt"></span><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="scr">
+    <h2>Pick an artisan</h2><p class="muted" style="margin:0">Best match first</p>
+    <div class="lst">
+      <div class="r on"><svg class="av" viewBox="0 0 40 40"><rect width="40" height="40" fill="#ff6a1a"/><path d="M0 22 22 0h18v14L14 40H0z" fill="#2340ff"/><text x="20" y="25" text-anchor="middle" font-weight="900" font-size="13" fill="#fff" stroke="#111326" stroke-width="3" paint-order="stroke">JO</text></svg><span><b>Cold Front Studio</b><br><small>★4.9 · 7–10 days · specialist</small></span><b>$85</b></div>
+      <div class="r"><svg class="av" viewBox="0 0 40 40"><rect width="40" height="40" fill="#2b4a8b"/><path d="M0 22 22 0h18v14L14 40H0z" fill="#cfe9ff"/><text x="20" y="25" text-anchor="middle" font-weight="900" font-size="13" fill="#fff" stroke="#111326" stroke-width="3" paint-order="stroke">DA</text></svg><span><b>Second Season</b><br><small>★4.9 · 5–8 days</small></span><b>$80</b></div>
+      <div class="r"><svg class="av" viewBox="0 0 40 40"><rect width="40" height="40" fill="#5b2a86"/><path d="M0 22 22 0h18v14L14 40H0z" fill="#ffe1b8"/><text x="20" y="25" text-anchor="middle" font-weight="900" font-size="13" fill="#fff" stroke="#111326" stroke-width="3" paint-order="stroke">LB</text></svg><span><b>Off-Season Tailoring</b><br><small>★4.8 · 7–12 days</small></span><b>$85</b></div>
+    </div>
+    <div class="box flat" style="padding:12px;box-shadow:none"><b>Est. total $109.80</b><br><small class="muted">Quote + label + return + 8% fee · held in escrow</small></div>
+    <a class="btn pop" href="../checkout.html">Pay into escrow</a>
+  </div><div class="tab"><span>Home</span><span>Explore</span><span class="on">Remakes</span><span>Inbox</span></div></div>
+  <figcaption>4 · Pick an artisan<span>Ratings, turnaround and quote side by side.</span></figcaption></figure>
+
+  <!-- 5 tracking -->
+  <figure><div class="ph"><span class="nt"></span><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="scr">
+    <div style="display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center"><div class="tile t1" style="aspect-ratio:1;padding:6px"><img src="../assets/img/remade-crop-puffer.webp" alt=""></div><div><h3>Long puffer → crop</h3><small class="muted">Cold Front Studio</small></div></div>
+    <div class="tl">
+      <div class="d"><i>✓</i><span>Requested<small>Mar 3</small></span></div><div class="d"><i>✓</i><span>Accepted · label sent<small>Mar 3</small></span></div><div class="d"><i>✓</i><span>Shipped to artisan<small>Mar 5</small></span></div>
+      <div class="n"><i>4</i><span>In the studio<small>Progress photo just in</small></span></div><div><i>5</i><span>On its way back</span></div><div><i>6</i><span>Delivered · approve to pay</span></div></div>
+    <div style="display:flex;gap:8px"><a class="btn sm" href="../orders.html">Label</a><a class="btn sm pop" href="../messages.html">Message Juno</a></div>
+  </div><div class="tab"><span>Home</span><span>Explore</span><span class="on">Remakes</span><span>Inbox</span></div></div>
+  <figcaption>5 · Track it<span>Six stages, prepaid label, approve-to-release.</span></figcaption></figure>
+
+  <!-- 6 artisan inbox -->
+  <figure><div class="ph" style="background:var(--c4)"><span class="nt"></span><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div class="scr">
+    <h2 style="color:#111326">Studio inbox</h2>
+    <div class="mini" style="grid-template-columns:1fr 1fr 1fr"><div class="t" style="text-align:center">2<small class="muted">new</small></div><div class="t" style="text-align:center">1<small class="muted">active</small></div><div class="t" style="text-align:center">$95<small class="muted">pending</small></div></div>
+    <div class="lst">
+      <div class="r" style="grid-template-columns:52px 1fr"><div class="tile t1" style="aspect-ratio:1;padding:4px"><img src="../assets/img/anorak-navy.webp" alt=""></div><span><b>Duffle → crop</b><br><small>Maya R. · budget $90</small></span></div>
+      <div style="display:flex;gap:6px"><span class="btn sm pop" style="flex:1">Accept & quote</span><span class="btn sm" style="flex:1">Pass</span></div>
+      <div class="r" style="grid-template-columns:52px 1fr"><div class="tile t2" style="aspect-ratio:1;padding:4px"><img src="../assets/img/anorak-camo.webp" alt=""></div><span><b>Anorak → 2 hats</b><br><small>Leo T. · budget $70</small></span></div>
+    </div>
+    <a class="btn dark" href="../studio.html#new">+ List a ready-made</a>
+  </div><div class="tab"><span>Studio</span><span class="on">Inbox</span><span>Listings</span><span>Payouts</span></div></div>
+  <figcaption>6 · Artisan inbox<span>Quote, accept or pass; payouts on approval.</span></figcaption></figure>
+</div>
+<div class="navr"><button class="btn" id="pv" aria-label="Previous screen">←</button><button class="btn" id="nx" aria-label="Next screen">→</button></div>
+<p class="wrap small" style="color:#fff;padding-bottom:40px">Concept mockups for a class project. Artisans and prices are sample data.</p>
+<script>
+{ const r=document.getElementById('rack'), step=()=>r.querySelector('figure').offsetWidth+28;
+  document.getElementById('pv').onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});
+  document.getElementById('nx').onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
+  r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')r.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')r.scrollBy({left:-step(),behavior:'smooth'});}); }
+</script>
+</body>
+</html>

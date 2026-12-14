@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasons · THAW</title>
+<meta name="claude:search" content="THAW is a class-project marketplace where people send old winter jackets, puffers and comforters to independent artisans who remake them into vests, skirts, totes and textile art. Funky sticker-collage design with season themes, a remake request wizard, checkout, order tracking, messaging and an artisan studio. Similar to an Etsy for upcycling or a clothing repair app.">
+<meta name="description" content="What winter pieces become in every season.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var s=localStorage.getItem('thaw:season');s=s&&JSON.parse(s);if(!s){var m=new Date().getMonth();s=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}document.documentElement.dataset.season=s}catch(e){var m=new Date().getMonth();document.documentElement.dataset.season=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}</script>
+</head>
+<body data-page="seasons">
+<a class="sr" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="phead"><div class="wrap"><h1>Four seasons, one coat</h1><p>Winters are getting shorter. Here's how a single piece moves through the year on THAW.</p></div></section>
+<section class="band" style="padding-top:36px"><div class="wrap">
+  <div class="wheel" id="wheel"></div>
+</div></section>
+<section class="band" style="background:var(--paper2);border-block:var(--b)"><div class="wrap split" style="align-items:start">
+  <div><h2 id="drop-h"></h2><p id="drop-p" style="font-size:18px"></p><h3 style="margin-top:24px">What works this season</h3><div id="maps"></div></div>
+  <div class="box"><h2 style="font-size:32px">Set a thaw reminder</h2><p>Most people send their coat in the first warm week. Pick a month and we'll nudge you.</p>
+    <form id="remind"><div class="two"><div class="field"><label for="rm">Month</label><select id="rm"><option>February</option><option>March</option><option>April</option><option>May</option><option>September</option><option>October</option></select></div>
+    <div class="field"><label for="ri">Which piece?</label><select id="ri"><option>Puffer jacket</option><option>Parka</option><option>Comforter</option><option>Wool coat</option><option>Sweater</option></select></div></div>
+    <button class="btn pop" type="submit">Save reminder</button><p id="remind-out" class="small" style="margin-top:12px" aria-live="polite"></p></form></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>This season's drop</h2><div class="grid" id="drop"></div></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
