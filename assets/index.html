@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THAW — second seasons for winter clothes</title>
+<meta name="claude:search" content="THAW is a class-project marketplace where people send old winter jackets, puffers and comforters to independent artisans who remake them into vests, skirts, totes and textile art. Funky sticker-collage design with season themes, a remake request wizard, checkout, order tracking, messaging and an artisan studio. Similar to an Etsy for upcycling or a clothing repair app.">
+<meta name="description" content="Send your out-of-season coat to an artisan and get back a vest, skirt, tote or wall art.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var s=localStorage.getItem('thaw:season');s=s&&JSON.parse(s);if(!s){var m=new Date().getMonth();s=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}document.documentElement.dataset.season=s}catch(e){var m=new Date().getMonth();document.documentElement.dataset.season=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}</script>
+</head>
+<body data-page="home">
+<a class="sr" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Winter is melting.<small>Your jacket doesn't have to retire.</small></h1>
+      <p>THAW connects the coats, puffers and comforters you no longer reach for with independent artisans who remake them into vests, minis, totes and wall art — then ship them back for a second season.</p>
+      <div class="cta"><a class="btn pop" href="remake.html">Remake my piece</a><a class="btn" href="explore.html">Shop remade pieces</a></div>
+      <label class="yr" for="yr-range">The headline melts with the years <input id="yr-range" type="range" min="1979" max="2050" value="1979" style="width:120px" aria-label="Year"> <output id="yr">1979</output></label>
+    </div>
+    <div class="collage" aria-label="Old winter pieces turning into new ones">
+      <img class="s" src="assets/img/puffer-blue.webp" alt="Blue ski puffer" style="left:0;top:2%;width:34%;--r2:-8deg;transform:rotate(-8deg)">
+      <img class="s" src="assets/img/remade-patchwork-jacket.webp" alt="Patchwork jacket made from six jackets" style="left:27%;top:12%;width:48%;z-index:2">
+      <img class="s" src="assets/img/vest-red.webp" alt="Red puffer vest" style="right:0;top:0;width:28%;transform:rotate(8deg);--r2:8deg">
+      <img class="s" src="assets/img/remade-puffer-tote.webp" alt="Puffer tote bag" style="left:2%;bottom:4%;width:29%;transform:rotate(6deg);--r2:6deg">
+      <img class="s" src="assets/img/skirt-denim-mini.webp" alt="Denim mini skirt" style="right:2%;bottom:10%;width:31%;transform:rotate(-6deg);--r2:-6deg">
+      <img class="s" src="assets/img/hat-pompom.webp" alt="Knit pom-pom beanie" style="left:40%;bottom:0;width:19%;z-index:3">
+      <span class="note" style="left:4%;top:38%;transform:rotate(-6deg)">one old puffer</span>
+      <span class="note" style="right:2%;top:31%;transform:rotate(5deg)">sleeves? gone.</span>
+      <span class="note" style="left:30%;top:4%;transform:rotate(-3deg)">6 jackets → 1</span>
+      <svg class="arrow" style="left:22%;top:26%;width:13%;transform:rotate(10deg)" viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c12-12 30-12 48-4M42 5l10 9-12 5"/></svg>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div><span>PUFFER <em>→</em> VEST</span><span>✶</span><span>PARKA <em>→</em> BEANIE</span><span>✶</span><span>COMFORTER <em>→</em> CHORE COAT</span><span>✶</span><span>DENIM JACKET <em>→</em> MINI SKIRT</span><span>✶</span><span>SKI JACKET <em>→</em> WALL ART</span><span>✶</span><span>SWEATER <em>→</em> SUMMER TANK</span><span>✶</span><span>DOWN COAT <em>→</em> CROP PUFFER</span><span>✶</span><span>PUFFER <em>→</em> VEST</span><span>✶</span><span>PARKA <em>→</em> BEANIE</span><span>✶</span><span>COMFORTER <em>→</em> CHORE COAT</span><span>✶</span><span>DENIM JACKET <em>→</em> MINI SKIRT</span><span>✶</span><span>SKI JACKET <em>→</em> WALL ART</span><span>✶</span><span>SWEATER <em>→</em> SUMMER TANK</span><span>✶</span><span>DOWN COAT <em>→</em> CROP PUFFER</span><span>✶</span></div></div>
+
+<section class="band"><div class="wrap">
+  <div class="rowhead"><div><h2>Same coat. Second season.</h2><p class="muted" style="margin:0">Real before-and-afters from THAW artisans. Swipe through.</p></div>
+  <div class="navbtns"><button class="btn sm" id="ba-prev" aria-label="Previous">←</button><button class="btn sm" id="ba-next" aria-label="Next">→</button></div></div>
+  <p class="sample">Sample listings for the class demo</p>
+  <div class="ba" id="ba" aria-label="Before and after remakes"></div>
+</div></section>
+
+<section class="band" style="background:var(--paper2);border-block:var(--b)"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="owner">I have a coat</button><button role="tab" aria-selected="false" data-tab="artisan">I'm an artisan</button></div>
+  <div class="steps" data-panel="owner">
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><h3>Snap your piece</h3><p class="muted" style="margin:0">Tell us what it is — a puffer, parka, comforter, sweater — and add a photo.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.8 5.2 2.8 7.2 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.8 7.2-2.8 8-8z"/></svg><h3>Pick what it becomes</h3><p class="muted" style="margin:0">Vest, crop, skirt, tote, beanie, cushion, wall art — or artist's choice.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><h3>Ship it, prepaid</h3><p class="muted" style="margin:0">Your artisan accepts, you print an insured label and drop it off.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h3>Approve, then pay</h3><p class="muted" style="margin:0">Track it home. Payment stays in escrow until you approve the piece.</p></div>
+  </div>
+  <div class="steps" data-panel="artisan" hidden>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg><h3>Open a studio</h3><p class="muted" style="margin:0">Say which materials you take and what you make. Set your own prices.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H9l-5 4z"/></svg><h3>Quote requests</h3><p class="muted" style="margin:0">Owners send photos and notes. Accept with a quote or pass.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V3h9l9 9-9 9z"/></svg><h3>List ready-mades</h3><p class="muted" style="margin:0">Sell pieces made from donated scraps between commissions.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2.3 3 2.3 3-.7 3-2"/></svg><h3>Get paid on approval</h3><p class="muted" style="margin:0">Payouts release when the owner approves. No chasing invoices.</p></div>
+  </div>
+</div></section>
+
+<section class="sband band"><div class="wrap">
+  <div><span class="label" id="s-name"></span><h2 id="s-title" style="margin-top:8px"></h2><p id="s-line" style="font-size:18px"></p>
+  <p class="small">Switch seasons with the icons up top — the whole site changes with you.</p><a class="btn main" id="s-link" href="explore.html">Shop this drop</a></div>
+  <div class="grid" id="s-grid"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Why now</h2><p class="muted">Winters are shorter and milder, and closets are full of gear that rarely gets worn.</p>
+  <div class="facts">
+    <div class="fact"><b>#1</b>Winter is the fastest-warming season across most of the U.S., per Climate Central's analysis of NOAA data since 1970. <a href="https://www.climatecentral.org/climate-matters/2025-winter-package">Climate Central, 2025</a></div>
+    <div class="fact"><b>+3.2°F</b>Average U.S. winter temperatures since 1970, compared with a smaller rise for summer. <a href="https://www.axios.com/2023/03/09/climate-change-warm-winters-us">Axios / Climate Central, 2023</a></div>
+    <div class="fact"><b>11.3M tons</b>Textiles sent to U.S. landfills in 2018 — and only about 14.7% of textiles were recycled. <a href="https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/textiles-material-specific-data">U.S. EPA</a></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><h2 style="margin:0">Meet the makers</h2><a class="btn" href="artisans.html">All artisans</a></div>
+  <p class="sample">Sample artisans for the class demo</p>
+  <div class="grid" id="featured"></div>
+</div></section>
+
+<section class="cta-band band"><div class="wrap">
+  <div><h2>Got scissors and opinions?</h2><p style="font-size:18px;margin:0">Open a studio, take commissions and sell remade pieces. You set the prices.</p></div>
+  <a class="btn dark" href="login.html#artisan">Open my studio</a>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

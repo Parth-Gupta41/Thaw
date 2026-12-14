@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · THAW</title>
+<meta name="claude:search" content="THAW is a class-project marketplace where people send old winter jackets, puffers and comforters to independent artisans who remake them into vests, skirts, totes and textile art. Funky sticker-collage design with season themes, a remake request wizard, checkout, order tracking, messaging and an artisan studio. Similar to an Etsy for upcycling or a clothing repair app.">
+<meta name="description" content="Sign in or join THAW as an owner or artisan.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var s=localStorage.getItem('thaw:season');s=s&&JSON.parse(s);if(!s){var m=new Date().getMonth();s=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}document.documentElement.dataset.season=s}catch(e){var m=new Date().getMonth();document.documentElement.dataset.season=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}</script>
+</head>
+<body data-page="login">
+<a class="sr" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="auth">
+  <div class="art"><div style="position:relative;width:min(100%,420px);aspect-ratio:1">
+    <img src="assets/img/puffer-long-rose.webp" alt="" style="position:absolute;left:0;top:0;width:52%;transform:rotate(-8deg)">
+    <img src="assets/img/vest-pink.webp" alt="" style="position:absolute;right:0;bottom:0;width:50%;transform:rotate(6deg)">
+    <span class="hand" style="position:absolute;left:30%;top:46%;font-size:24px;background:#fff;color:#111326;border:2px solid #111326;border-radius:10px;padding:2px 10px">same coat, new season</span></div></div>
+  <div class="form"><div id="auth"></div></div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

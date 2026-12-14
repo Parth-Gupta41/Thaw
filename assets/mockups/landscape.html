@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THAW · Similar platforms and concept mockups</title>
+<meta name="claude:search" content="Research and mockup file for the THAW class project: platforms similar to an upcycling marketplace for winter clothes, each with a grayscale wireframe of its core flow, a positioning matrix, and screens showing how THAW would look. Like a competitive analysis slide deck on one page.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  .mhead{background:var(--c1);color:#fff;border-bottom:var(--b);padding:clamp(36px,6vw,72px) 0}
+  .mhead h1{font-size:clamp(40px,7vw,84px)}
+  .mhead p{font-size:19px;max-width:60ch}
+  .jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .jump a{background:#fff;color:#111326;border:2px solid #111326;border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:14px}
+  /* matrix */
+  .mx{position:relative;height:clamp(380px,48vw,600px);border:var(--b);border-radius:var(--r);background:
+     linear-gradient(var(--ink),var(--ink)) center/3px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 3px no-repeat,var(--paper);overflow:hidden}
+  .mx .dot.l{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
+  .mx .dot.thaw{transform:translate(-15px,-50%)}.mx .dot.thaw.l{transform:translate(calc(-100% + 15px),-50%)}
+  @media(max-width:600px){.mx .dot{font-size:12px}.mx .dot.thaw{font-size:18px}.mx .q{font-size:11px;max-width:45%}}
+  .mx .q{position:absolute;font-weight:800;font-size:13px;color:var(--mute);padding:12px}
+  .mx .dot{position:absolute;transform:translate(-9px,-50%);display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;white-space:nowrap}
+  .mx .dot i{width:16px;height:16px;border-radius:50%;background:#9aa0bf;border:2px solid var(--ink);flex:none}
+  .mx .dot.thaw i{width:28px;height:28px;background:var(--c3)}
+  .mx .dot.thaw{font-family:var(--display);font-size:22px;font-weight:400}
+  .mx .dot.art i{background:var(--c4)}
+  .axis{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-top:8px;gap:12px}
+  /* competitor rows */
+  .comp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start;padding:40px 0;border-top:var(--b)}
+  @media(max-width:760px){.comp{grid-template-columns:1fr}.comp .phone{margin:0 auto}}
+  .comp h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}
+  .kind{display:inline-block;font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;margin-bottom:12px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .flow span{background:var(--paper2);border:2px solid var(--ink);border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+  .flow span:not(:last-child)::after{content:" →";color:var(--c3)}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  @media(max-width:560px){.cols2{grid-template-columns:1fr}}
+  .cols2>div{border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
+  .cols2 b{display:block;margin-bottom:4px}
+  .src{font-size:13px;color:var(--mute)}
+  /* grayscale wireframe phone */
+  .phone{width:240px;border:4px solid #222;border-radius:34px;padding:12px 10px 16px;background:#f2f2f2;color:#222;font:13px/1.35 var(--body);box-shadow:6px 6px 0 #c9c9c9}
+  .phone .notch{width:70px;height:14px;background:#222;border-radius:0 0 10px 10px;margin:-12px auto 10px}
+  .wf{display:grid;gap:8px}
+  .wf .bar{height:10px;background:#cfcfcf;border-radius:5px}
+  .wf .bar.s{width:60%}.wf .bar.xs{width:35%}
+  .wf .ttl{font-weight:800;font-size:15px}
+  .wf .box{background:#fff;border:2px solid #bbb;border-radius:12px;padding:10px;display:grid;gap:6px}
+  .wf .img{background:repeating-linear-gradient(45deg,#ddd 0 8px,#e9e9e9 8px 16px);border-radius:10px;border:2px solid #bbb;display:grid;place-items:center;color:#777;font-weight:700;font-size:12px}
+  .wf .row{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center}
+  .wf .av{width:40px;height:40px;border-radius:50%;background:#cfcfcf;border:2px solid #bbb}
+  .wf .btnw{background:#222;color:#fff;border-radius:999px;text-align:center;padding:9px;font-weight:800}
+  .wf .btno{border:2px solid #222;border-radius:999px;text-align:center;padding:7px;font-weight:800}
+  .wf .in{border:2px solid #bbb;background:#fff;border-radius:10px;padding:8px;color:#888}
+  .wf .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .wf .chipw{border:2px solid #bbb;border-radius:999px;padding:4px 8px;font-size:12px;text-align:center;background:#fff}
+  .wf .chipw.on{background:#222;color:#fff;border-color:#222}
+  .wf .tl{display:grid;gap:6px}
+  .wf .tl div{display:flex;gap:8px;align-items:center}
+  .wf .tl i{width:14px;height:14px;border-radius:50%;border:2px solid #222;flex:none}
+  .wf .tl i.f{background:#222}
+  .cap{font-size:12px;color:var(--mute);text-align:center;margin-top:8px;max-width:240px}
+  /* THAW shots */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px}
+  .shot{border:var(--b);border-radius:var(--r);overflow:hidden;background:var(--paper);box-shadow:var(--sh);margin:0}
+  .shot img{width:100%;border-bottom:var(--b)}
+  .shot figcaption{padding:14px 18px}
+  .gap{background:var(--c3);color:#111326;border-block:var(--b)}
+  .gap ol{font-size:18px;display:grid;gap:10px;padding-left:24px}
+</style>
+</head>
+<body>
+<header class="mhead"><div class="wrap">
+  <p class="label" style="margin:0 0 10px"><a href="../index.html" style="color:#fff">← Back to THAW</a> · Research & mockups</p>
+  <h1>Who's doing this already?</h1>
+  <p>Seven platforms and one artist that sit close to THAW, how each one works, a wireframe of its core flow, and what THAW borrows or does differently. Then: what THAW itself looks like.</p>
+  <nav class="jump" aria-label="Sections"><a href="#map">Positioning map</a><a href="#seam">The Seam</a><a href="#sojo">Sojo</a><a href="#newless">Newless</a><a href="#tingit">Tingit</a><a href="#fts">Fix That Shirt</a><a href="#pata">Patagonia Worn Wear</a><a href="#uniqlo">RE.UNIQLO</a><a href="#nicole">Nicole McLaughlin</a><a href="#thaw">How THAW looks</a></nav>
+</div></header>
+
+<section class="band" id="map"><div class="wrap">
+  <h2>Where THAW fits</h2>
+  <p class="muted">Most services fix or alter what you own, and the ones that truly transform clothes are usually run by a single brand. THAW sits in the open-marketplace, full-transformation corner. Placement is our read of public descriptions.</p>
+  <div class="mx" role="img" aria-label="Two-by-two map. Horizontal: fix and alter to transform and remake. Vertical: brand or in-house to open marketplace of independent makers.">
+    <span class="q" style="left:0;top:0">Marketplace · fix & alter</span><span class="q" style="right:0;top:0;text-align:right">Marketplace · transform</span>
+    <span class="q" style="left:0;bottom:0">In-house · fix & alter</span><span class="q" style="right:0;bottom:0;text-align:right">In-house · transform</span>
+    <span class="dot" style="left:20%;top:22%"><i></i>Tingit</span>
+    <span class="dot" style="left:30%;top:34%"><i></i>The Seam</span>
+    <span class="dot" style="left:38%;top:16%"><i></i>Fix That Shirt</span>
+    <span class="dot" style="left:12%;top:60%"><i></i>Sojo</span>
+    <span class="dot" style="left:20%;top:72%"><i></i>RE.UNIQLO Studio</span>
+    <span class="dot l" style="left:86%;top:70%"><i></i>Newless</span>
+    <span class="dot l" style="left:90%;top:84%"><i></i>Patagonia ReCrafted</span>
+    <span class="dot art l" style="left:92%;top:58%"><i></i>Nicole McLaughlin (artist)</span>
+    <span class="dot thaw l" style="left:84%;top:26%"><i></i>THAW</span>
+  </div>
+  <div class="axis"><span>← Fix & alter what you own</span><span>Transform into something new →</span></div>
+</div></section>
+
+<div class="wrap">
+
+<article class="comp" id="seam">
+  <div><div class="phone"><div class="notch"></div><div class="wf">
+    <div class="ttl">Tell us about your item</div><div class="in">Item type ▾</div><div class="in">What needs doing? ▾</div>
+    <div class="img" style="height:90px">photo upload</div>
+    <div class="box"><div class="row"><span class="av"></span><span><b>Matched maker</b><div class="bar s"></div></span><span>★4.9</span></div></div>
+    <div class="grid2"><div class="chipw on">Post it</div><div class="chipw">Home fitting</div></div>
+    <div class="btnw">Book service</div></div></div><p class="cap">Illustrative wireframe from public descriptions, not the real UI.</p></div>
+  <div><span class="kind">Matchmaking marketplace · UK</span><h3>The Seam</h3>
+    <p>A London-founded matchmaking platform that pairs people with local, vetted Makers for repairs, alterations, restoration and cleaning. You describe the item, get matched, then either book an in-person fitting or post it to the Maker.</p>
+    <div class="flow"><span>Describe item</span><span>Get matched</span><span>Fitting or post</span><span>Maker repairs</span><span>Returned</span></div>
+    <div class="cols2"><div><b>THAW borrows</b>Vetted independent makers, and the "describe it, get matched" start.</div><div><b>THAW differs</b>Built around transformation into new item types, not just repair, and you pick the artisan yourself.</div></div>
+    <p class="src">Sources: <a href="https://shrimps.com/pages/shrimps-x-the-seam">Shrimps × The Seam</a>, <a href="https://www.countryandtownhouse.com/style/fashion/clothing-repair-services/">Country & Town House</a>, <a href="https://www.across-magazine.com/?p=118864">ACROSS</a></p></div>
+</article>
+
+<article class="comp" id="sojo">
+  <div><div class="phone"><div class="notch"></div><div class="wf">
+    <div class="in">Enter postcode</div><div class="ttl">Choose a service</div>
+    <div class="grid2"><div class="chipw on">Hem</div><div class="chipw">Take in</div><div class="chipw">Zip</div><div class="chipw">Rip</div></div>
+    <div class="box"><div class="row"><span class="av"></span><span><b>Basket</b><div class="bar xs"></div></span><span>£</span></div></div>
+    <div class="img" style="height:70px">courier on its way</div><div class="tl"><div><i class="f"></i>Collected</div><div><i></i>Being altered</div><div><i></i>Back in ~5 days</div></div>
+    <div class="btnw">Book collection</div></div></div><p class="cap">Illustrative wireframe from public descriptions, not the real UI.</p></div>
+  <div><span class="kind">On-demand alterations · UK</span><h3>Sojo</h3>
+    <p>Pitched as the "Deliveroo of clothing repairs": enter a postcode, pick the alteration or repair, and a bike courier collects the garment. It comes back ready to wear within about five days.</p>
+    <div class="flow"><span>Postcode</span><span>Pick service</span><span>Courier pickup</span><span>Tailor</span><span>Delivered back</span></div>
+    <div class="cols2"><div><b>THAW borrows</b>Food-delivery simplicity: a basket-style flow and a live status tracker.</div><div><b>THAW differs</b>Ships nationally by mail instead of local courier, and goes past fit and repair to full remakes.</div></div>
+    <p class="src">Sources: <a href="https://www.positive.news/lifestyle/the-deliveroo-of-clothing-repairs-new-app-gives-garments-a-second-chance/">Positive News</a>, <a href="https://ellenmacarthurfoundation.org/circular-examples/sojo">Ellen MacArthur Foundation</a>, <a href="https://www.renewablematter.eu/en/Startup-on-demand-clothing-repair-and-home-delivery-with-Sojo-App">Renewable Matter</a></p></div>
+</article>
+
+<article class="comp" id="newless">
+  <div><div class="phone"><div class="notch"></div><div class="wf">
+    <div class="ttl">Design questionnaire</div><div class="bar"></div><div class="bar s"></div>
+    <div class="grid2"><div class="img" style="height:70px">blazer set</div><div class="img" style="height:70px">denim skirt</div></div>
+    <div class="in">Your size ▾</div><div class="in">Style notes…</div>
+    <div class="box"><b>Send us your garment</b><div class="bar s"></div></div>
+    <div class="btnw">Start my piece</div></div></div><p class="cap">Illustrative wireframe from public descriptions, not the real UI.</p></div>
+  <div><span class="kind">Bespoke upcycling service · UK</span><h3>Newless</h3>
+    <p>The closest model to THAW's commission side. You send in a preloved garment, fill in a short design questionnaire, and an in-house designer turns it into a new custom piece, returned within about five days. Suggested pieces include a denim skirt from old jeans.</p>
+    <div class="flow"><span>Send garment</span><span>5-min questionnaire</span><span>Designer works</span><span>New piece back</span></div>
+    <div class="cols2"><div><b>THAW borrows</b>The questionnaire-to-custom-piece idea and showing example transformations up front.</div><div><b>THAW differs</b>An open marketplace of many artisans with their own styles and prices, plus ready-made pieces to buy.</div></div>
+    <p class="src">Source: <a href="https://apparelresources.com/business-news/retail/newless-launches-new-fashion-upcycling-service">Apparel Resources</a></p></div>
+</article>
+
+<article class="comp" id="tingit">
+  <div><div class="phone"><div class="notch"></div><div class="wf">
+    <div class="ttl">New repair request</div><div class="img" style="height:90px">photo of damage</div>
+    <div class="in">Describe the problem</div>
+    <div class="box"><div class="row"><span class="av"></span><span><b>Offer</b><div class="bar xs"></div></span><span>€</span></div><div class="row"><span class="av"></span><span><b>Offer</b><div class="bar xs"></div></span><span>€</span></div></div>
+    <div class="btnw">Accept offer</div></div></div><p class="cap">Illustrative wireframe from public descriptions, not the real UI.</p></div>
+  <div><span class="kind">Repair marketplace · Lithuania</span><h3>Tingit</h3>
+    <p>A pure marketplace that connects people who own damaged fashion items with businesses that repair them. TechCrunch reported 650+ completed repairs and 2,500+ requests in 2024, with users even sending screenshots of second-hand listings to ask what a repair would cost.</p>
+    <div class="flow"><span>Post request</span><span>Businesses respond</span><span>Pick one</span><span>Repaired</span></div>
+    <div class="cols2"><div><b>THAW borrows</b>Request-first flow, and the link to resale: buy a thrifted coat, then remake it.</div><div><b>THAW differs</b>Individual artisans over repair shops, and creative remakes over restoration.</div></div>
+    <p class="src">Source: <a href="https://techcrunch.com/2024/08/23/tingit-is-building-a-marketplace-for-zero-effort-repairs-starting-with-fashion">TechCrunch</a></p></div>
+</article>
+
+<article class="comp" id="fts">
+  <div><div class="phone"><div class="notch"></div><div class="wf">
+    <div class="ttl">Fixers near you</div>
+    <div class="box"><div class="row"><span class="av"></span><span><b>Fixer</b><div class="bar s"></div></span><span>€€</span></div></div>
+    <div class="box"><div class="row"><span class="av"></span><span><b>Fixer</b><div class="bar s"></div></span><span>€</span></div></div>
+    <div class="box"><div class="row"><span class="av"></span><span><b>Fixer</b><div class="bar s"></div></span><span>€€€</span></div></div>
+    <div class="btnw">Request a fix</div></div></div><p class="cap">Illustrative wireframe from public descriptions, not the real UI.</p></div>
+  <div><span class="kind">Repair & upcycle app · Paris</span><h3>Fix That Shirt</h3>
+    <p>An app that connects you with local artisans and makers for repairs and upcycling. Anyone with sewing skills — tailors, fashion students, hobbyists — can become a "Fixer" and set their own prices.</p>
+    <div class="flow"><span>Browse Fixers</span><span>Request</span><span>Fixer sets price</span><span>Done</span></div>
+    <div class="cols2"><div><b>THAW borrows</b>Open supply side: students and hobbyists can open a studio and price their own work.</div><div><b>THAW differs</b>Winter-gear focus, seasonal drops, and escrow until approval.</div></div>
+    <p class="src">Source: <a href="https://consciousfashion.squarespace.com/guides/mending-repair-businesses">Conscious Fashion Collective guide</a></p></div>
+</article>
+
+<article class="comp" id="pata">
+  <div><div class="phone"><div class="notch"></div><div class="wf">
+    <div class="grid2"><div class="chipw on">Repair</div><div class="chipw">Trade in</div><div class="chipw">Used gear</div><div class="chipw">ReCrafted</div></div>
+    <div class="img" style="height:110px">patchwork vest from 3–6 garments</div>
+    <div class="bar"></div><div class="bar s"></div><div class="btnw">Shop one-of-one</div></div></div><p class="cap">Illustrative wireframe from public descriptions, not the real UI.</p></div>
+  <div><span class="kind">Brand take-back program · US</span><h3>Patagonia Worn Wear & ReCrafted</h3>
+    <p>Worn Wear repairs, resells and recycles Patagonia gear. Its ReCrafted line goes further: garments too damaged to repair are taken apart and re-sewn into new one-of-a-kind jackets, vests and bags — each built from three to six used pieces, made at Suay Sew Shop in Los Angeles.</p>
+    <div class="flow"><span>Send back gear</span><span>Sorted & deconstructed</span><span>Re-sewn</span><span>Sold as one-of-one</span></div>
+    <div class="cols2"><div><b>THAW borrows</b>Proof that patchwork one-of-ones made from old outerwear sell at premium prices.</div><div><b>THAW differs</b>Any brand, your own piece comes back to you, and independent artisans get the work.</div></div>
+    <p class="src">Sources: <a href="https://www.patagonia.com/stories/second-stories/story-74520.html">Patagonia</a>, <a href="https://hypebeast.com/2019/11/patagonia-recrafted-recycle-repair-clothing-program-worn-wear">Hypebeast</a>, <a href="https://www.sunset.com/style/patagonia-recrafted-program-upcycled-fashion">Sunset</a></p></div>
+</article>
+
+<article class="comp" id="uniqlo">
+  <div><div class="phone"><div class="notch"></div><div class="wf">
+    <div class="ttl">In-store studio</div>
+    <div class="grid2"><div class="chipw on">Repair</div><div class="chipw">Remake</div><div class="chipw">Sashiko</div><div class="chipw">Embroidery</div></div>
+    <div class="img" style="height:80px">thread & design picker</div>
+    <div class="tl"><div><i class="f"></i>Bring item</div><div><i class="f"></i>Choose service</div><div><i></i>Collect</div></div>
+    <div class="btnw">Find a studio</div></div></div><p class="cap">Illustrative wireframe from public descriptions, not the real UI.</p></div>
+  <div><span class="kind">Brand in-store service · global</span><h3>RE.UNIQLO Studio</h3>
+    <p>In-store studios that repair, remake and customise UNIQLO garments — including sashiko stitching and embroidery — plus donation and recycling drop-off. You bring the item in, pick the service and thread colour, then collect it.</p>
+    <div class="flow"><span>Bring item in</span><span>Choose repair or remake</span><span>Collect</span></div>
+    <div class="cols2"><div><b>THAW borrows</b>Visible-mending styles like sashiko as a menu option.</div><div><b>THAW differs</b>Works by mail, takes any brand, and the artisan pool is independent.</div></div>
+    <p class="src">Source: <a href="https://www.uniqlo.com/eu-bg/en/special-feature/sustainability/re-uniqlo-studio">UNIQLO</a></p></div>
+</article>
+
+<article class="comp" id="nicole">
+  <div><div class="phone" style="background:#fff"><div class="notch"></div><div class="wf">
+    <div class="ttl">Artist studio page</div>
+    <div class="grid2"><div class="img" style="height:80px">piece</div><div class="img" style="height:80px">piece</div><div class="img" style="height:80px">piece</div><div class="img" style="height:80px">piece</div></div>
+    <div class="bar"></div><div class="btno">Commission request</div></div></div><p class="cap">A portfolio-led studio layout inspired by artist practices. Wireframe only; she is not affiliated with THAW.</p></div>
+  <div><span class="kind">Artist reference · New York</span><h3>Nicole McLaughlin</h3>
+    <p>A designer and artist known for upcycled pieces that turn everyday objects and old gear into wearable, often viral, designs. She started upcycling while working as a graphic designer at Reebok, and later became Arc'teryx's first design ambassador. Her work shows the playful, high-visibility end of what an artisan on THAW could make.</p>
+    <div class="cols2"><div><b>THAW borrows</b>The tone: funny, surprising, shareable remakes rather than earnest ones.</div><div><b>Why it matters</b>Artist-led pieces create demand. A "featured maker" slot and artist drops could bring that energy to THAW.</div></div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Nicole_McLaughlin">Wikipedia</a>, <a href="https://www.printmag.com/designer-interviews/upcycling-guru-nicole-mclaughlin-preaches-the-gospel-of-doing-it-yourself/">PRINT</a>, <a href="https://hypebeast.com/2021/7/nicole-mclaughlin-upcycling-arcteryx-climbing-interview-feature">Hypebeast</a></p></div>
+</article>
+</div>
+
+<section class="gap band"><div class="wrap split" style="align-items:start">
+  <div><h2>The gap THAW fills</h2><p style="font-size:18px">Nobody is built around the coats the climate is making redundant. Repair apps keep clothes the same; brand programs only take their own labels.</p></div>
+  <ol><li><b>Winter-first.</b> Puffers, parkas, wool coats and comforters — the heaviest, least-worn things we own.</li><li><b>Transform, don't just mend.</b> New item types for warmer seasons: vests, minis, totes, art.</li><li><b>Two-sided.</b> Commission a remake of your piece, or buy a ready-made one-of-one.</li><li><b>Seasonal.</b> Drops and reminders timed to the first warm week.</li><li><b>Escrow.</b> Artisans are paid when the owner approves.</li></ol>
+</div></section>
+
+<section class="band" id="thaw"><div class="wrap">
+  <h2>How THAW looks</h2><p class="muted">Screens from the working prototype in this repo. Every one is clickable on the live site. For phone screens, see the <a href="thaw-mobile.html">mobile app mockups</a>.</p>
+  <div class="shots">
+    <figure class="shot"><a href="../index.html"><img src="img/shot-home.webp" alt="THAW home page" loading="lazy"></a><figcaption><b>Home</b> · the melting headline, before/after collage and season switcher.</figcaption></figure>
+    <figure class="shot"><a href="../explore.html"><img src="img/shot-explore.webp" alt="Explore page" loading="lazy"></a><figcaption><b>Explore</b> · ready-mades and remake services, filtered by material, season and price.</figcaption></figure>
+    <figure class="shot"><a href="../remake.html"><img src="img/shot-remake.webp" alt="Remake request wizard" loading="lazy"></a><figcaption><b>Remake wizard</b> · piece → result → artisan → shipping, with a live quote.</figcaption></figure>
+    <figure class="shot"><a href="../orders.html"><img src="img/shot-orders.webp" alt="Order tracking" loading="lazy"></a><figcaption><b>Tracking</b> · six-stage tracker, prepaid label, approve-to-pay.</figcaption></figure>
+    <figure class="shot"><a href="../studio.html"><img src="img/shot-studio.webp" alt="Artisan studio" loading="lazy"></a><figcaption><b>Artisan studio</b> · quote requests, list pieces, payouts.</figcaption></figure>
+    <figure class="shot"><a href="../artisan.html#a-kofi"><img src="img/shot-artisan.webp" alt="Artisan profile" loading="lazy"></a><figcaption><b>Artisan profile</b> · services with prices, portfolio, reviews.</figcaption></figure>
+  </div>
+</div></section>
+<footer class="foot"><div class="wrap"><div class="fine"><span>THAW class project · competitor details summarised from the linked public sources; wireframes are illustrative and not the companies' real interfaces.</span><a href="../index.html" style="color:#fff">Back to THAW</a></div></div></footer>
+</body>
+</html>

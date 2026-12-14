@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artisan studio · THAW</title>
+<meta name="claude:search" content="THAW is a class-project marketplace where people send old winter jackets, puffers and comforters to independent artisans who remake them into vests, skirts, totes and textile art. Funky sticker-collage design with season themes, a remake request wizard, checkout, order tracking, messaging and an artisan studio. Similar to an Etsy for upcycling or a clothing repair app.">
+<meta name="description" content="Manage requests, listings and your studio profile.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var s=localStorage.getItem('thaw:season');s=s&&JSON.parse(s);if(!s){var m=new Date().getMonth();s=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}document.documentElement.dataset.season=s}catch(e){var m=new Date().getMonth();document.documentElement.dataset.season=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}</script>
+</head>
+<body data-page="studio">
+<a class="sr" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="phead" style="background:var(--c4)"><div class="wrap"><p class="crumbs">Artisan studio</p><h1 id="stitle">Your Studio</h1><p>Requests, listings and payouts in one place.</p></div></section>
+<section class="band" style="padding-top:36px"><div class="wrap">
+  <div id="who"></div>
+  <div class="tabs" role="tablist" id="stabs"></div>
+  <div id="sbody"></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
