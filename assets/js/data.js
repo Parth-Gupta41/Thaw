@@ -110,8 +110,105 @@ window.THAW_DATA = (() => {
     fall: { name: 'Fall', months: 'Sep – Nov', verb: 'Layer it', line: 'Cropped, patched and layered — back in rotation before it gets cold.', drop: 'Layer-up drop: patchwork & gilets', img: 'remade-patchwork-jacket', alt: 'remade-flannel-skirt' }
   };
 
-  const statusRemake = ['Requested', 'Accepted', 'Shipped to artisan', 'In the studio', 'On its way back', 'Delivered'];
+  // Inspected sits between arrival and work on every route that ships (PRD module 8)
+  const statusRemake = ['Requested', 'Accepted', 'Shipped to maker', 'Inspected', 'In the studio', 'On its way back', 'Delivered'];
+  const statusRelocate = ['Offer accepted', 'Shipped', 'Inspected', 'Listed', 'Sold', 'Paid out'];
   const statusBuy = ['Ordered', 'Packed', 'Shipped', 'Delivered'];
+
+  /* ---------- Recover my coat: intake, routing, Relocate, Reinvent, Remember ----------
+     Every figure, maker and region below is SAMPLE data for the class demo. */
+  const FEE = 0.2;          // THAW keeps 20% of owner sales and remakes; maker or seller gets 80%
+  const RETAIL_FEE = 0.1;   // THAW fee on retailer remote sales (PRD sample: $1,200 on $12,000)
+  const CREDIT_BONUS = 0.1; // store credit is worth 10% more than cash
+  const POINT_VALUE = 0.1;  // 1 point = $0.10, so 250 points = $25 off a remake
+  const ROUTE_POINTS = 100; // earned on every completed route
+
+  // the intake only takes winter pieces (faculty feedback: generic upcycling could fit any brief)
+  const intakeTypes = ['puffer', 'parka', 'wool', 'comforter', 'knit', 'fleece'];
+  const materials = ['Down', 'Synthetic fill', 'Wool', 'Wool blend', 'Cotton', 'Fleece', 'Knit', 'Other'];
+  const conditions = [
+    { id: 'likenew', name: 'Like new', hint: 'No marks; zips and buttons all work', k: 1 },
+    { id: 'good', name: 'Good', hint: 'Light wear, nothing to fix', k: .75 },
+    { id: 'fair', name: 'Fair', hint: 'Visible wear or a small repair', k: .45 },
+    { id: 'worn', name: 'Worn', hint: 'Stains, tears or flat fill', k: .2 }
+  ];
+  const wear = [
+    { id: 'often', name: 'Often', hint: 'Most cold days' },
+    { id: 'sometimes', name: 'Sometimes', hint: 'A few times a month' },
+    { id: 'rarely', name: 'Rarely', hint: 'Once or twice' },
+    { id: 'never', name: 'Not at all', hint: 'It stayed in the closet' }
+  ];
+  const goals = [
+    { id: 'cash', name: 'Cash or credit', hint: 'Someone else gets to wear it' },
+    { id: 'product', name: 'A useful product', hint: 'Turn it into something I will use' },
+    { id: 'keepsake', name: 'A keepsake', hint: 'Keep the memory, not the bulk' }
+  ];
+  const homes = ['New York, NY', 'Atlanta, GA', 'Los Angeles, CA', 'Chicago, IL', 'Seattle, WA', 'Buffalo, NY', 'Minneapolis, MN'];
+
+  // like-new cash offer range by type; scaled by condition
+  const resale = { puffer: [150, 220], parka: [180, 240], wool: [140, 200], comforter: [25, 40], knit: [30, 50], fleece: [20, 35] };
+
+  // where cold still sells (sample regions)
+  const demand = [
+    { region: 'Buffalo, NY', level: 92, types: ['parka', 'puffer', 'wool', 'knit'], note: 'Lake-effect snow, long season' },
+    { region: 'Minneapolis, MN', level: 88, types: ['parka', 'puffer', 'fleece', 'knit'], note: 'Coldest big-city winters' },
+    { region: 'Burlington, VT', level: 74, types: ['wool', 'parka', 'knit', 'fleece'], note: 'Ski towns and campuses' },
+    { region: 'Anchorage, AK', level: 70, types: ['parka', 'puffer', 'fleece'], note: 'Cold-weather gear sells all year' }
+  ];
+
+  // Reinvent: three redesigns of the owner's own coat
+  const redesigns = {
+    puffer: [['skirt', 'Quilted skirt', 'skirt-navy', 150, 10, 'Baffles become quilted panels; the zip moves to the side seam.'], ['vest', 'Cropped vest', 'vest-plum', 135, 8, 'Sleeves off, hem raised to the waist, armholes bound.'], ['tote', 'Puffer tote', 'remade-puffer-tote', 110, 6, 'Padded body panels with handles cut from the hem.']],
+    parka: [['vest', 'Cropped vest', 'vest-cobalt', 135, 8, 'Sleeves off and the hood turned into a zip pouch.'], ['hat', 'Two beanies', 'remade-puffer-beanie', 90, 6, 'One shell makes two lined beanies.'], ['tote', 'Shell tote', 'remade-puffer-tote', 110, 6, 'Waterproof shell, padded base.']],
+    wool: [['skirt', 'Skater skirt', 'skirt-navy', 150, 10, 'Lined, with the coat buttons on the waistband.'], ['crop', 'Cropped jacket', 'remade-crop-puffer', 165, 12, 'Cut to the waist, collar kept.'], ['tote', 'Wool tote', 'remade-wool-bag', 120, 8, 'Front panel and buttons kept.']],
+    comforter: [['quiltcoat', 'Quilted chore coat', 'remade-duvet-coat', 195, 14, 'Boxy coat with patch pockets.'], ['skirt', 'Quilted skirt', 'skirt-green-floral', 120, 10, 'De-batted for spring.'], ['pillow', 'Cushion pair', 'remade-snow-pillow', 60, 6, 'Inserts made from its own fill.']],
+    knit: [['hat', 'Re-knit beret', 'hat-cable', 50, 10, 'Unravelled and re-knit.'], ['top', 'Summer tank', 'top-stripe', 55, 8, 'Cuffs reused as binding.'], ['pillow', 'Knit cushion', 'remade-snow-pillow', 60, 6, 'Front panel as the cover.']],
+    fleece: [['top', 'Crop top', 'top-blue', 50, 6, 'Body cut to a crop with elastic straps.'], ['hat', 'Bucket hat', 'remade-puffer-beanie', 45, 6, 'Lined with its own pocket fabric.'], ['tote', 'Fleece tote', 'remade-pink-tote', 55, 6, 'Soft tote with an inner pocket.']]
+  };
+
+  // Remember: keepsakes that keep the original details
+  const keepsakes = [
+    { id: 'bag', name: 'Keepsake bag', img: 'remade-wool-bag', price: 180, days: 14, keeps: ['Original lining as the bag lining', 'All original buttons', 'The inside label, sewn into the pocket'] },
+    { id: 'hanging', name: 'Quilt hanging', img: 'art-snowmelt-quilt', price: 220, days: 21, keeps: ['Pockets and cuffs as patches', 'Label framed in the corner', 'Hung on a walnut dowel'] },
+    { id: 'cushion', name: 'Memory cushion', img: 'remade-snow-pillow', price: 120, days: 10, keeps: ['Front panel with its buttons', 'Lining as the back', 'Label on the zip pull'] }
+  ];
+
+  // preloaded so the live demo never depends on typing (PRD "Three demo items")
+  const demoItems = [
+    { id: 'demo-puffer', short: '2019 puffer', name: '2019 puffer', type: 'puffer', material: 'Synthetic fill', brand: 'Northline', size: 'M', year: 2019, condition: 'good', wear: 'rarely', home: 'New York, NY', dated: false, family: false, goal: 'product', img: 'puffer-navy', story: 'Bought for a cold snap that never really came.' },
+    { id: 'demo-wool', short: "Grandfather's wool coat", name: "Grandfather's 1978 wool coat", type: 'wool', material: 'Wool', brand: 'Tailor-made', size: 'L', year: 1978, condition: 'fair', wear: 'never', home: 'New York, NY', dated: true, family: true, goal: 'keepsake', img: 'coat-sailor', story: 'He wore it every winter in Delhi and then in New York.' },
+    { id: 'demo-parka', short: 'Down parka', name: 'Down parka', type: 'parka', material: 'Down', brand: 'Summit', size: 'L', year: 2023, condition: 'likenew', wear: 'rarely', home: 'New York, NY', dated: false, family: false, goal: 'cash', img: 'puffer-long-white', story: 'Too warm for most New York days.' }
+  ];
+
+  // As-is listings from the Relocate route (sample)
+  const asis = [
+    { id: 'x-white-parka', kind: 'asis', title: 'Long white down parka', artisan: 'relocate', img: 'puffer-long-white', from: 'parka', fromLabel: 'Down parka, like new', cat: 'Apparel', seasons: ['winter'], price: 285, size: 'L', condition: 'Like new', demand: 'Buffalo, NY', desc: 'Worn twice in New York. Inspected: fill even, zips smooth, hood trim intact.' },
+    { id: 'x-blue-parka', kind: 'asis', title: 'Navy fleece-hood parka', artisan: 'relocate', img: 'parka-blue', from: 'parka', fromLabel: 'Parka, good', cat: 'Apparel', seasons: ['winter'], price: 140, size: 'M', condition: 'Good', demand: 'Minneapolis, MN', desc: 'Warm shell with a fleece-lined hood. Light wear on the cuffs.' },
+    { id: 'x-black-puffer', kind: 'asis', title: 'Black hooded puffer', artisan: 'relocate', img: 'puffer-black', from: 'puffer', fromLabel: 'Puffer, good', cat: 'Apparel', seasons: ['winter', 'fall'], price: 150, size: 'XL', condition: 'Good', demand: 'Buffalo, NY', desc: 'Hip-length puffer with a full hood. No repairs needed.' },
+    { id: 'x-quilted-blue', kind: 'asis', title: 'Quilted long coat', artisan: 'relocate', img: 'quilted-long-blue', from: 'puffer', fromLabel: 'Quilted coat, like new', cat: 'Apparel', seasons: ['winter', 'fall'], price: 175, size: 'M', condition: 'Like new', demand: 'Anchorage, AK', desc: 'Knee-length quilted coat, tags still on the hood.' },
+    { id: 'x-sailor', kind: 'asis', title: 'Double-breasted wool coat', artisan: 'relocate', img: 'coat-sailor', from: 'wool', fromLabel: 'Wool coat, good', cat: 'Apparel', seasons: ['winter', 'fall'], price: 160, size: 'S', condition: 'Good', demand: 'Burlington, VT', desc: 'Navy wool with anchor buttons and scalloped trim.' },
+    { id: 'x-maroon-knit', kind: 'asis', title: 'Maroon half-zip sweater', artisan: 'relocate', img: 'sweater-maroon', from: 'knit', fromLabel: 'Knit, good', cat: 'Apparel', seasons: ['winter', 'fall'], price: 45, size: 'L', condition: 'Good', demand: 'Minneapolis, MN', desc: 'Heavy knit, no pilling. Cuffs and hem intact.' }
+  ];
+
+  // what inspection finds on arrival (sample), by route
+  const inspection = {
+    remake: { note: 'Small tear in the lining that needs a patch before cutting.', delta: 15 },
+    relocate: { note: 'Light pilling on one cuff, so the listing price drops a little.', k: .9 }
+  };
+
+  // Retailer portal: sample stock file (columns match the CSV upload)
+  const retailerCols = ['sku', 'item', 'type', 'qty', 'markdown_unit', 'remote_unit', 'remote_region', 'freight', 'remake_unit', 'remake_item', 'remake_freight'];
+  const retailerSample = [
+    ['WC-100', 'Wool coats, charcoal', 'wool', 100, 90, 120, 'Buffalo, NY', 1000, 0, '', 0],
+    ['SP-040', 'Ski parkas, last season', 'parka', 40, 110, 125, 'Minneapolis, MN', 600, 0, '', 0],
+    ['DC-030', 'Down comforters, queen', 'comforter', 30, 20, 25, 'Anchorage, AK', 300, 200, 'Quilted chore coats', 150]
+  ];
+  const MAKER_SHARE = 0.6; // retailer Reinvent: maker gets 60% of remade value, THAW 20%, retailer 20%
+
+  const pointsSeed = [
+    { t: Date.now() - 20 * 864e5, delta: 200, label: 'Weather Dome family night (sample)' },
+    { t: Date.now() - 12 * 864e5, delta: 150, label: 'Winter Passport stamp (sample)' }
+  ];
 
   const autoReplies = [
     'Love this piece. Can you send one more photo of the inside label?',
@@ -127,5 +224,6 @@ window.THAW_DATA = (() => {
     { id: 'r-103', from: 'Ari P.', item: 'Plaid blazer', img: 'plaid-blazer', want: 'Patchwork skirt', budget: 110, note: 'Size 8, knee length please.', status: 'active' }
   ];
 
-  return { sources, outcomes, artisans, listings, reviews, seasons, statusRemake, statusBuy, autoReplies, studioSeed };
+  return { sources, outcomes, artisans, listings: [...listings, ...asis], reviews, seasons, statusRemake, statusRelocate, statusBuy, autoReplies, studioSeed,
+    FEE, RETAIL_FEE, CREDIT_BONUS, POINT_VALUE, ROUTE_POINTS, MAKER_SHARE, intakeTypes, materials, conditions, wear, goals, homes, resale, demand, redesigns, keepsakes, demoItems, inspection, retailerCols, retailerSample, pointsSeed };
 })();

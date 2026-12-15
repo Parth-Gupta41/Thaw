@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THAW — second seasons for winter clothes</title>
-<meta name="claude:search" content="THAW is a class-project marketplace where people send old winter jackets, puffers and comforters to independent artisans who remake them into vests, skirts, totes and textile art. Funky sticker-collage design with season themes, a remake request wizard, checkout, order tracking, messaging and an artisan studio. Similar to an Etsy for upcycling or a clothing repair app.">
-<meta name="description" content="Send your out-of-season coat to an artisan and get back a vest, skirt, tote or wall art.">
+<title>THAW · one intake, four routes for winter coats</title>
+<meta name="claude:search" content="THAW is a class-project, climate-adaptive marketplace for winter coats. One intake recommends a route for each coat: keep it, relocate it to a colder region as an as-is listing, reinvent it with an independent maker, or remember it as a keepsake. Includes a retailer portal for surplus stock, order tracking with an inspection step, escrow, a 20% fee split, and SEASONS points. Sticker-collage design with season themes.">
+<meta name="description" content="One intake sends every winter coat to its best route: keep it, relocate it, reinvent it with a maker, or remember it as a keepsake.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
@@ -18,9 +18,10 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Winter is melting.<small>Your jacket doesn't have to retire.</small></h1>
-      <p>THAW connects the coats, puffers and comforters you no longer reach for with independent artisans who remake them into vests, minis, totes and wall art — then ship them back for a second season.</p>
-      <div class="cta"><a class="btn pop" href="remake.html">Remake my piece</a><a class="btn" href="explore.html">Shop remade pieces</a></div>
+      <h1>Winter is melting.<small>Your coat has four ways forward.</small></h1>
+      <p>One short intake sends every coat to its best route: keep it, relocate it to where cold still matters, reinvent it with a THAW maker, or remember it as a keepsake.</p>
+      <div class="cta"><a class="btn pop" href="recover.html">Recover my coat</a><a class="btn" href="explore.html">Shop</a></div>
+      <p class="counter"><b data-total>312</b> coats recovered <span class="sample" style="margin:0">sample</span></p>
       <label class="yr" for="yr-range">The headline melts with the years <input id="yr-range" type="range" min="1979" max="2050" value="1979" style="width:120px" aria-label="Year"> <output id="yr">1979</output></label>
     </div>
     <div class="collage" aria-label="Old winter pieces turning into new ones">
@@ -40,7 +41,15 @@
 <div class="marquee" aria-hidden="true"><div><span>PUFFER <em>→</em> VEST</span><span>✶</span><span>PARKA <em>→</em> BEANIE</span><span>✶</span><span>COMFORTER <em>→</em> CHORE COAT</span><span>✶</span><span>DENIM JACKET <em>→</em> MINI SKIRT</span><span>✶</span><span>SKI JACKET <em>→</em> WALL ART</span><span>✶</span><span>SWEATER <em>→</em> SUMMER TANK</span><span>✶</span><span>DOWN COAT <em>→</em> CROP PUFFER</span><span>✶</span><span>PUFFER <em>→</em> VEST</span><span>✶</span><span>PARKA <em>→</em> BEANIE</span><span>✶</span><span>COMFORTER <em>→</em> CHORE COAT</span><span>✶</span><span>DENIM JACKET <em>→</em> MINI SKIRT</span><span>✶</span><span>SKI JACKET <em>→</em> WALL ART</span><span>✶</span><span>SWEATER <em>→</em> SUMMER TANK</span><span>✶</span><span>DOWN COAT <em>→</em> CROP PUFFER</span><span>✶</span></div></div>
 
 <section class="band"><div class="wrap">
-  <div class="rowhead"><div><h2>Same coat. Second season.</h2><p class="muted" style="margin:0">Real before-and-afters from THAW artisans. Swipe through.</p></div>
+  <div class="rowhead"><div><h2>One intake, four routes</h2><p class="muted" style="margin:0">Tell us about the coat once. Simple rules recommend the route that recovers the most value.</p></div><a class="btn pop" href="recover.html">Recover my coat</a></div>
+  <div class="routes" id="routes"></div>
+  <div class="entry">
+    <a href="recover.html"><b>Recover my coat</b><span>Owners and families</span></a><a href="explore.html"><b>Shop</b><span>Remade and as-is coats</span></a><a href="studio.html"><b>For makers</b><span>Paid work, paid on approval</span></a><a href="retailer.html"><b>For retailers</b><span>Beat the markdown</span></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><div><h2>Same coat. Second season.</h2><p class="muted" style="margin:0">Before-and-afters from the Reinvent route. Swipe through.</p></div>
   <div class="navbtns"><button class="btn sm" id="ba-prev" aria-label="Previous">←</button><button class="btn sm" id="ba-next" aria-label="Next">→</button></div></div>
   <p class="sample">Sample listings for the class demo</p>
   <div class="ba" id="ba" aria-label="Before and after remakes"></div>
@@ -48,18 +57,23 @@
 
 <section class="band" style="background:var(--paper2);border-block:var(--b)"><div class="wrap">
   <h2>How it works</h2>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="owner">I have a coat</button><button role="tab" aria-selected="false" data-tab="artisan">I'm an artisan</button></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="owner">I have a coat</button><button role="tab" aria-selected="false" data-tab="artisan">I'm a maker</button><button role="tab" aria-selected="false" data-tab="retailer">I'm a retailer</button></div>
   <div class="steps" data-panel="owner">
-    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><h3>Snap your piece</h3><p class="muted" style="margin:0">Tell us what it is — a puffer, parka, comforter, sweater — and add a photo.</p></div>
-    <div class="step"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.8 5.2 2.8 7.2 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.8 7.2-2.8 8-8z"/></svg><h3>Pick what it becomes</h3><p class="muted" style="margin:0">Vest, crop, skirt, tote, beanie, cushion, wall art — or artist's choice.</p></div>
-    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><h3>Ship it, prepaid</h3><p class="muted" style="margin:0">Your artisan accepts, you print an insured label and drop it off.</p></div>
-    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h3>Approve, then pay</h3><p class="muted" style="margin:0">Track it home. Payment stays in escrow until you approve the piece.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><h3>Describe your coat</h3><p class="muted" style="margin:0">Type, material, condition, how often you wore it last winter, and what you want from it.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.8 5.2 2.8 7.2 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.8 7.2-2.8 8-8z"/></svg><h3>See your options</h3><p class="muted" style="margin:0">Up to three routes with a price range each, one marked Recommended. Sometimes that's "Keep it".</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><h3>Ship it, prepaid</h3><p class="muted" style="margin:0">Every route except Keep uses one insured label. It's inspected on arrival.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h3>Approve, get paid, earn points</h3><p class="muted" style="margin:0">Escrow until you approve. +100 SEASONS points on every completed route.</p></div>
   </div>
   <div class="steps" data-panel="artisan" hidden>
     <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg><h3>Open a studio</h3><p class="muted" style="margin:0">Say which materials you take and what you make. Set your own prices.</p></div>
     <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H9l-5 4z"/></svg><h3>Quote requests</h3><p class="muted" style="margin:0">Owners send photos and notes. Accept with a quote or pass.</p></div>
     <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V3h9l9 9-9 9z"/></svg><h3>List ready-mades</h3><p class="muted" style="margin:0">Sell pieces made from donated scraps between commissions.</p></div>
-    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2.3 3 2.3 3-.7 3-2"/></svg><h3>Get paid on approval</h3><p class="muted" style="margin:0">Payouts release when the owner approves. No chasing invoices.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.4 1.3 2.3 3 2.3 3-.7 3-2"/></svg><h3>Get paid on approval</h3><p class="muted" style="margin:0">You keep 80% of every job. Payouts release when the owner approves. No chasing invoices.</p></div>
+  </div>
+  <div class="steps" data-panel="retailer" hidden>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg><h3>Upload surplus stock</h3><p class="muted" style="margin:0">A simple CSV of the winter lots you would otherwise mark down.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Compare net recovery</h3><p class="muted" style="margin:0">Relocate and Reinvent, after fees and freight, against your local markdown.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg><h3>Approve a lot</h3><p class="muted" style="margin:0">If nothing beats the markdown, we recommend the markdown.</p></div>
   </div>
 </div></section>
 
