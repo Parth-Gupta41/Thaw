@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEASONS points · THAW</title>
+<meta name="claude:search" content="THAW is a class-project, climate-adaptive marketplace for winter coats. One intake recommends a route for each coat: keep it, relocate it to a colder region as an as-is listing, reinvent it with an independent maker, or remember it as a keepsake. Includes a retailer portal for surplus stock, order tracking with an inspection step, escrow, a 20% fee split, and SEASONS points. Sticker-collage design with season themes.">
+<meta name="description" content="Your SEASONS points and the coats you have recovered.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var s=localStorage.getItem('thaw:season');s=s&&JSON.parse(s);if(!s){var m=new Date().getMonth();s=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}document.documentElement.dataset.season=s}catch(e){var m=new Date().getMonth();document.documentElement.dataset.season=m<2||m>10?'winter':m<5?'spring':m<8?'summer':'fall'}</script>
+</head>
+<body data-page="account">
+<a class="sr" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+<section class="phead"><div class="wrap"><h1>SEASONS points</h1><p>Earn 100 points on every completed route. Spend them on a remake, or on Weather Dome and Winter Passport.</p></div></section>
+<section class="band" style="padding-top:36px"><div class="wrap split" style="align-items:start">
+  <div>
+    <div class="box"><span class="label">Your balance</span><div class="bal"><b id="bal">0</b> points</div>
+      <p class="muted small" style="margin:0">100 points = $10 off a remake. <span class="sample" style="margin:0">Sample balance</span></p>
+      <div class="oact"><a class="btn pop" href="recover.html">Earn or spend on a coat</a></div></div>
+    <div class="box flat" style="margin-top:22px"><h3>History</h3><div class="summary" style="position:static"><div id="hist"></div></div></div>
+  </div>
+  <div>
+    <div class="box flat seasonsbox"><h3>One account across SEASONS</h3><p>Your points also work for the other SEASONS products.</p>
+      <div class="svc"><span class="ri">❄</span><div><b>Weather Dome</b><div class="muted small">Book a family snow night, even when winter doesn't show up.</div></div><span class="tag">Points accepted</span></div>
+      <div class="svc"><span class="ri">✶</span><div><b>Winter Passport</b><div class="muted small">Collect stamps for winter traditions you pass on.</div></div><span class="tag">Points accepted</span></div>
+      <p class="sample" style="margin-top:12px">Sample: other SEASONS products shown for the demo</p></div>
+    <h3 style="margin-top:28px">Your outcomes</h3><div id="impact"></div>
+  </div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
